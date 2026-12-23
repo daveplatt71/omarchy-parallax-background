@@ -19,17 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Attribution:
-- `plugins/daveplatt71.parallax-background/Background.qml` is derived from
-  Omarchy's built-in `omarchy.background` service plugin (MIT License,
-  Copyright (c) David Heinemeier Hansson).
-- `themes/lunar-ultrawide` imagery is adapted from NASA Goddard Space Flight
-  Center (`GSFC_20171208_Archive_e001386`, Blue Marble 2012), NASA Johnson
-  Space Center (`jsc2004e52775`, Apollo 17 Taurus-Littrow panorama), and
-  NASA SVS Deep Star Maps 2020 (https://svs.gsfc.nasa.gov/4851; credit:
-  NASA/Goddard Space Flight Center Scientific Visualization Studio; Gaia
-  DR2: ESA/Gaia/DPAC). These visual assets are not covered by the MIT code
-  license above.

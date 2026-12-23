@@ -48,7 +48,7 @@ omarchy plugin remove daveplatt71.parallax-background
 
 ## External Dependencies
 
-All runtime helpers are standard system tools on Omarchy — zero third-party packages, no root/sudo privileges, and no network calls:
+All runtime helpers are standard user-space system tools on Omarchy — zero third-party packages, unprivileged user-session execution only, and no network calls:
 
 - `python3` (standard library only, persistent Hyprland UNIX socket cursor helper)
 - `hyprctl` (`cursorpos` fallback if `.socket.sock` is unavailable)
