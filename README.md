@@ -10,7 +10,7 @@ Cursor-driven parallax and multi-layer depth backgrounds for [Omarchy](https://o
 - **Reactive multi-monitor bounds**: Computes logical workspace bounds directly from `Hyprland.monitors`, handling fractional scaling, negative coordinates, and rotated displays without polling `hyprctl monitors`.
 - **Single-image pan & `.layers.json` depth stacks**: Standard wallpapers pan smoothly; wallpapers with a matching `backgrounds/layers/<stem>.layers.json` render up to 8 independent depth layers (`fill` viewport cover + `bottom`-anchored foreground strips with dynamic bleed).
 - **Performance & desktop integration**: GPU transform-only movement, per-layer `sourceSize` decode clamping, base decode cleared once layers are ready (preventing double VRAM usage and switch flash), pauses cleanly on `Style.reduceMotion` (`omarchy toggle animations`) or suspend, and preserves lock-screen `stillCacheEntry` / `stillPending` cache sharing.
-- **Strict sidecar validation**: Treats `.layers.json` sidecars as untrusted input (`<= 64 KiB`, `1..8` layers, safe relative ASCII image paths, clamped factors `[-2.0, 2.0]` and dimensions `<= 16384`).
+- **Strict sidecar & native decode safety**: Validates `.layers.json` sidecars (`<= 64 KiB`, `1..8` layers, safe relative ASCII image paths, clamped factors `[-2.0, 2.0]`), traverses files via `dir_fd` + `O_NOFOLLOW` into a private `0700` runtime stage directory (preventing symlink escapes and TOCTOU swaps), parses actual image header dimensions directly (ignoring untrusted sidecar dimensions), rejects animated WebP and non-image files, and enforces hard native and output pixel budgets (`<= 8192` per axis, `<= 16M` native px per layer, `<= 32M` combined native and decoded RGBA px across layers and screens with `Image.PreserveAspectFit`).
 
 ## Installation
 
@@ -72,7 +72,7 @@ For any wallpaper at `backgrounds/<stem>.<ext>`, place an optional sidecar at `b
 - `file`: Relative ASCII image path (`<= 256` chars) inside the sidecar directory (`png`, `jpg`, `jpeg`, `webp`; no leading `/`, `~`, or `..`).
 - `geometry`: `"fill"` (viewport cover) or `"bottom"` (bottom-anchored foreground strip).
 - `factor`: Parallax multiplier clamped to `[-2.0, 2.0]` (1 to 8 layers per sidecar).
-- `naturalW`, `naturalH`: Native pixel dimensions (`1..16384`) used for aspect ratio and decode-size clamping.
+- `naturalW`, `naturalH`: Native pixel dimensions (kept in sidecars for tooling/validation; at runtime the plugin parses actual dimensions directly from each image header and enforces `<= 8192` per axis, `<= 16M` native px per layer, and `<= 32M` combined native and decoded px across all layers and active screens).
 
 ## Companion Theme & Full Suite
 
